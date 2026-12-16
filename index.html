@@ -1,131 +1,234 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CFNF BOT</title>
+<title>CFNF BOT - Stage 2</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080d16;color:#eef3fa;font-family:Arial,sans-serif}
-header{padding:22px;background:#101a29;border-bottom:1px solid #26354a}
-h1{margin:0;color:#e6bd62;letter-spacing:3px}
-header p{color:#91a3b9;margin:7px 0 0}
-main{max-width:1100px;margin:auto;padding:18px}
-.card{background:#111c2b;border:1px solid #26364c;border-radius:13px;padding:17px;margin-bottom:15px}
-.row{display:flex;gap:12px;flex-wrap:wrap}
-.field{flex:1;min-width:130px}
-label{display:block;color:#9baec5;font-size:12px;margin-bottom:8px}
-select,button{width:100%;padding:13px;border-radius:8px;border:1px solid #35465d;background:#17263a;color:white;font-size:15px}
-button{background:#d6ad54;color:#101522;font-weight:bold;border:0;margin-top:15px}
-.signal{text-align:center;padding:25px}
-.signal h2{font-size:32px;margin:12px 0;color:#e6bd62}
-.status{color:#9baec5;font-size:12px}
-.metric{flex:1;min-width:120px;background:#17263a;padding:15px;border-radius:9px}
-.metric strong{display:block;font-size:21px;margin-top:8px}
-canvas{width:100%;height:220px}
-.green{color:#45d49a}.red{color:#ff7777}.gold{color:#e6bd62}
-small{color:#92a3b7}
-footer{text-align:center;color:#71839b;padding:20px;font-size:12px}
+body{margin:0;background:#080b12;color:#eee;font-family:Arial,sans-serif;padding:16px}
+.container{max-width:850px;margin:auto}
+header{text-align:center;padding:20px}
+h1{color:#e5b94f;font-size:32px;margin:5px}
+.sub{color:#9299a8}
+.panel{background:#121824;border:1px solid #293346;border-radius:14px;padding:17px;margin:13px 0}
+label{display:block;color:#aaa;margin:12px 0 6px}
+select,button{width:100%;padding:13px;border-radius:8px;border:1px solid #39465c;background:#0c121d;color:white;font-size:16px}
+button{background:#d8a936;color:#111;font-weight:bold;border:0;margin-top:15px}
+button:active{opacity:.8}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.metric{background:#0c121d;padding:13px;border-radius:9px}
+.metric small{color:#9299a8;display:block;margin-bottom:7px}
+.value{font-size:20px;font-weight:bold}
+.signal{text-align:center;padding:22px;border-radius:12px;background:#0c121d}
+.signal h2{font-size:34px;margin:8px}
+.higher{color:#39d98a}
+.lower{color:#ff6565}
+.wait{color:#e5b94f}
+.history{font-size:13px;color:#b8c0ce;line-height:1.8}
+footer{text-align:center;color:#70798a;font-size:12px;padding:20px}
 </style>
 </head>
 <body>
+<div class="container">
 <header>
 <h1>CFNF BOT</h1>
-<p>CATCH FLIGHTS, NOT FEELINGS! 4ISLANDS</p>
-<small>PROFESSIONAL MARKET ANALYSIS DASHBOARD</small>
+<div class="sub">STAGE 2 • FOREX SIGNAL ANALYSIS</div>
 </header>
-<main>
-<div class="card">
-<h3>Market settings</h3>
-<div class="row">
-<div class="field">
-<label>Currency pair</label>
+
+<div class="panel">
+<label>Forex currency pair</label>
 <select id="pair">
-<option>EUR/USD</option><option>GBP/USD</option>
-<option>USD/JPY</option><option>EUR/GBP</option>
+<option>EUR/USD</option>
+<option>GBP/USD</option>
+<option>USD/JPY</option>
+<option>EUR/GBP</option>
 <option>AUD/USD</option>
+<option>USD/CHF</option>
+<option>GBP/JPY</option>
 </select>
-</div>
-<div class="field">
-<label>Timeframe</label>
-<select id="time">
-<option>1 minute</option><option>5 minutes</option>
-<option>15 minutes</option><option>30 minutes</option>
+
+<label>Trade expiry (seconds)</label>
+<select id="expiry">
+<option value="3">3 seconds</option>
+<option value="5" selected>5 seconds</option>
+<option value="10">10 seconds</option>
+<option value="15">15 seconds</option>
+<option value="30">30 seconds</option>
 </select>
-</div>
-</div>
-<button onclick="analyse()">ANALYSE MARKET</button>
+
+<button id="toggle">START AUTO ANALYSIS</button>
 </div>
 
-<div class="card">
-<div class="status">MARKET CHART — SIMULATED DEMO DATA</div>
-<canvas id="chart"></canvas>
+<div class="panel signal">
+<div class="sub">LATEST SIGNAL</div>
+<h2 id="signal" class="wait">WAIT</h2>
+<div id="reason">Start analysis to begin.</div>
 </div>
 
-<div class="card signal">
-<div class="status">CFNF SIGNAL ENGINE</div>
-<h2 id="signal">WAIT</h2>
-<p id="reason">Press Analyse Market to begin.</p>
-<small>Educational demo only — not a live trading signal.</small>
+<div class="panel">
+<div class="grid">
+<div class="metric">
+<small>SIMULATED PRICE</small>
+<div class="value" id="price">1.08500</div>
+</div>
+<div class="metric">
+<small>EXPIRY</small>
+<div class="value" id="expiryDisplay">5 seconds</div>
+</div>
+<div class="metric">
+<small>RSI (14)</small>
+<div class="value" id="rsi">--</div>
+</div>
+<div class="metric">
+<small>EMA 9 / EMA 21</small>
+<div class="value" id="ema">--</div>
+</div>
+</div>
 </div>
 
-<div class="row">
-<div class="metric"><small>RSI (DEMO)</small><strong id="rsi">--</strong></div>
-<div class="metric"><small>EMA TREND</small><strong id="ema">--</strong></div>
-<div class="metric"><small>MACD BIAS</small><strong id="macd">--</strong></div>
+<div class="panel">
+<strong>Signal explanation</strong>
+<p id="explanation" class="sub">Waiting for sufficient simulated price data.</p>
 </div>
 
-<div class="card">
-<h3>Signal history</h3>
-<div id="history"><small>No analysis yet.</small></div>
+<div class="panel">
+<strong>Signal history</strong>
+<div id="history" class="history">No signals yet.</div>
 </div>
-<div class="card">
-<h3>Risk reminder</h3>
-<p class="status">Never treat a signal as guaranteed. Test strategies on historical data and paper mode before considering any real-world use.</p>
+
+<footer>
+SIMULATED DATA ONLY • NOT LIVE MARKET PRICES<br>
+Educational testing only. Signals are not guarantees.
+</footer>
 </div>
-</main>
-<footer>CFNF BOT © 2026 | SIGNAL-ONLY DEMO</footer>
+
 <script>
-function draw(){
- const c=document.getElementById("chart"),ctx=c.getContext("2d");
- c.width=c.clientWidth*devicePixelRatio;
- c.height=220*devicePixelRatio;
- ctx.scale(devicePixelRatio,devicePixelRatio);
- ctx.fillStyle="#111c2b";ctx.fillRect(0,0,c.clientWidth,220);
- let price=110;
- for(let i=0;i<38;i++){
-  let open=price,close=price+(Math.random()-.48)*12;
-  let x=12+i* (c.clientWidth-25)/38;
-  let y1=180-open,y2=180-close;
-  ctx.strokeStyle=close>=open?"#45d49a":"#ff7777";
-  ctx.fillStyle=ctx.strokeStyle;
-  ctx.beginPath();ctx.moveTo(x,Math.min(y1,y2)-9);
-  ctx.lineTo(x,Math.max(y1,y2)+9);ctx.stroke();
-  ctx.fillRect(x-3,Math.min(y1,y2),6,Math.max(3,Math.abs(y2-y1)));
-  price=close;
- }
+const $ = id => document.getElementById(id);
+
+let prices = [];
+let running = false;
+let timer = null;
+let lastSignal = "";
+let history = [];
+
+let price = 1.08500;
+
+function ema(data, period) {
+  if(data.length < period) return null;
+  let value = data[0];
+  const multiplier = 2 / (period + 1);
+  for(let i=1;i<data.length;i++){
+    value = (data[i]-value)*multiplier+value;
+  }
+  return value;
 }
+
+function rsi(data, period=14) {
+  if(data.length < period+1) return null;
+  let gains=0, losses=0;
+  for(let i=data.length-period;i<data.length;i++){
+    const change=data[i]-data[i-1];
+    if(change>0) gains+=change;
+    else losses-=change;
+  }
+  if(losses===0) return 100;
+  const rs=(gains/period)/(losses/period);
+  return 100-(100/(1+rs));
+}
+
+function updatePrice(){
+  // Synthetic price movement for testing only.
+  const movement=(Math.random()-0.495)*0.00035;
+  price += movement;
+  prices.push(price);
+  if(prices.length>150) prices.shift();
+}
+
 function analyse(){
- const rsi=Math.floor(25+Math.random()*50);
- const trend=Math.random();
- let signal="WAIT",reason="The demo indicators do not show a clear agreement.";
- if(rsi<40&&trend>.58){signal="HIGHER BIAS";reason="Demo RSI is relatively low and simulated trend is positive."}
- if(rsi>60&&trend<.42){signal="LOWER BIAS";reason="Demo RSI is relatively high and simulated trend is negative."}
- document.getElementById("signal").textContent=signal;
- document.getElementById("signal").className=signal==="HIGHER BIAS"?"green":signal==="LOWER BIAS"?"red":"gold";
- document.getElementById("reason").textContent=reason;
- document.getElementById("rsi").textContent=rsi;
- document.getElementById("ema").textContent=trend>.5?"UP (DEMO)":"DOWN (DEMO)";
- document.getElementById("macd").textContent=trend>.5?"POSITIVE":"NEGATIVE";
- const entry=document.createElement("p");
- entry.textContent=new Date().toLocaleTimeString()+" | "+document.getElementById("pair").value+" | "+signal;
- const history=document.getElementById("history");
- if(history.querySelector("small"))history.innerHTML="";
- history.prepend(entry);
- draw();
+  const pair=$("pair").value;
+  const expiry=$("expiry").value;
+  $("price").textContent=price.toFixed(5);
+  $("expiryDisplay").textContent=expiry+" seconds";
+
+  const fast=ema(prices.slice(-60),9);
+  const slow=ema(prices.slice(-100),21);
+  const strength=rsi(prices,14);
+
+  if(fast===null || slow===null || strength===null){
+    $("signal").textContent="WAIT";
+    $("signal").className="wait";
+    $("reason").textContent="Collecting enough price data...";
+    $("explanation").textContent="The demo engine needs more simulated prices before calculating indicators.";
+    return;
+  }
+
+  $("rsi").textContent=strength.toFixed(1);
+  $("ema").textContent=fast.toFixed(5)+" / "+slow.toFixed(5);
+
+  let result="WAIT";
+  let explanation="Indicators do not agree strongly enough.";
+
+  if(fast>slow && strength>50 && strength<70){
+    result="HIGHER";
+    explanation="EMA 9 is above EMA 21 and RSI supports upward momentum.";
+  }
+  else if(fast<slow && strength<50 && strength>30){
+    result="LOWER";
+    explanation="EMA 9 is below EMA 21 and RSI supports downward momentum.";
+  }
+  else if(strength>=70){
+    explanation="RSI is elevated. Waiting rather than chasing momentum.";
+  }
+  else if(strength<=30){
+    explanation="RSI is low. Waiting for clearer conditions.";
+  }
+
+  $("signal").textContent=result;
+  $("signal").className=result.toLowerCase();
+  $("reason").textContent=pair+" • "+result+" • "+expiry+"s expiry";
+  $("explanation").textContent=explanation;
+
+  if(result!=="WAIT" && result!==lastSignal){
+    history.unshift(new Date().toLocaleTimeString()+" — "+pair+" — "+result+" — "+expiry+"s");
+    history=history.slice(0,12);
+    $("history").innerHTML=history.map(x=>"<div>"+x+"</div>").join("");
+  }
+  lastSignal=result;
 }
-draw();
-window.addEventListener("resize",draw);
+
+function tick(){
+  updatePrice();
+  analyse();
+}
+
+$("toggle").addEventListener("click",()=>{
+  if(running){
+    clearInterval(timer);
+    running=false;
+    $("toggle").textContent="START AUTO ANALYSIS";
+  }else{
+    running=true;
+    $("toggle").textContent="STOP AUTO ANALYSIS";
+    timer=setInterval(tick,1000);
+  }
+});
+
+$("expiry").addEventListener("change",()=>{
+  $("expiryDisplay").textContent=$("expiry").value+" seconds";
+});
+
+$("pair").addEventListener("change",()=>{
+  prices=[];
+  price=1.08500;
+  lastSignal="";
+  $("signal").textContent="WAIT";
+  $("signal").className="wait";
+  $("reason").textContent="Collecting new demo data for "+$("pair").value;
+});
+
+$("price").textContent=price.toFixed(5);
 </script>
 </body>
 </html>
