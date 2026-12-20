@@ -7,189 +7,117 @@
 
 <style>
 *{box-sizing:border-box}
-
 body{
  margin:0;
- background:
- radial-gradient(ellipse at top,#101d35 0%,#080a12 45%,#030407 100%);
- color:#fff;
+ background:#050811;
+ color:#eafaff;
  font-family:Arial,sans-serif;
 }
-
 header{
- background:rgba(8,12,25,.95);
- border-bottom:1px solid #00eaff;
- padding:25px 15px;
+ padding:20px;
  text-align:center;
- box-shadow:0 0 25px #00eaff33;
+ background:#080f20;
+ border-bottom:1px solid #00dfff55;
 }
-
 header h1{
  margin:0;
  color:#00eaff;
- font-size:32px;
  letter-spacing:5px;
- text-shadow:0 0 8px #00eaff,0 0 22px #007bff;
+ text-shadow:0 0 15px #00dfff;
 }
-
-header p{
- color:#bd8cff;
- margin:9px 0 0;
- font-size:12px;
- letter-spacing:3px;
-}
-
-.container{
- max-width:850px;
- margin:auto;
+header p{color:#8299b5;font-size:12px;letter-spacing:2px}
+main{max-width:1100px;margin:auto;padding:15px}
+.panel{
+ background:linear-gradient(145deg,#101a2c,#080e1b);
+ border:1px solid #00dfff44;
+ border-radius:12px;
  padding:18px;
+ margin-bottom:15px;
+ box-shadow:0 0 18px #00dfff0c;
 }
-
-.card{
- background:linear-gradient(145deg,#111a2b,#090d18);
- border:1px solid #174b69;
- border-radius:14px;
- padding:20px;
- margin-bottom:17px;
- box-shadow:0 0 15px #00cfff12,inset 0 0 18px #142c4722;
-}
-
 h2{
  color:#00eaff;
- font-size:17px;
+ font-size:14px;
  letter-spacing:2px;
- text-shadow:0 0 9px #00cfff77;
+ margin:0 0 16px;
 }
-
 label{
  display:block;
- color:#a8c7e8;
- font-size:13px;
+ color:#8299b5;
+ font-size:11px;
  margin-bottom:7px;
 }
-
-select{
+select,button{
  width:100%;
- padding:14px;
- background:#080e1b;
- border:1px solid #23688c;
- border-radius:8px;
- color:#fff;
- font-size:15px;
- margin-bottom:15px;
- box-shadow:inset 0 0 10px #00cfff12;
+ padding:13px;
+ border-radius:7px;
+ border:1px solid #00dfff66;
+ background:#071322;
+ color:white;
+ font-size:14px;
 }
-
 button{
- width:100%;
- padding:17px;
- background:linear-gradient(90deg,#006dff,#00eaff,#8b4dff);
- color:#fff;
+ background:linear-gradient(90deg,#007fbd,#00dfff);
+ color:#00101b;
  font-weight:bold;
- font-size:17px;
- letter-spacing:2px;
- border:1px solid #70f5ff;
- border-radius:9px;
  cursor:pointer;
- box-shadow:0 0 12px #00d9ff88,0 0 28px #005dff44;
+ letter-spacing:2px;
 }
-
-button:disabled{
- opacity:.5;
- cursor:wait;
-}
-
-.status{
- color:#00eaff;
- font-size:13px;
- margin-top:14px;
- text-align:center;
-}
-
-.signal{
- text-align:center;
- padding:25px 10px;
- background:#080e1a;
- border:1px solid #315a85;
- border-radius:12px;
- box-shadow:inset 0 0 25px #005dff22;
-}
-
-.signal h3{
- font-size:38px;
- margin:10px;
- text-shadow:0 0 15px currentColor;
-}
-
-.wait{color:#aab5c8}
-.higher{color:#00ff9d}
-.lower{color:#ff386d}
-
-.meter{
- height:13px;
- background:#202b40;
- border-radius:20px;
- overflow:hidden;
- margin:15px 0 7px;
-}
-
-.meter div{
- height:100%;
- width:0%;
- background:linear-gradient(90deg,#006dff,#00eaff,#b34dff);
- box-shadow:0 0 15px #00eaff;
- transition:width .3s;
-}
-
+button:disabled{opacity:.5}
 .grid{
  display:grid;
- grid-template-columns:1fr 1fr;
+ grid-template-columns:repeat(3,1fr);
  gap:12px;
 }
-
-.stat{
- background:#080e1b;
- padding:15px;
- border:1px solid #183e60;
- border-radius:9px;
-}
-
-.stat small{
- color:#91a9c7;
- display:block;
- margin-bottom:8px;
-}
-
-.stat strong{
- color:#00eaff;
- font-size:18px;
- text-shadow:0 0 8px #00bfff66;
-}
-
-.history{
- font-size:13px;
- color:#d4e6ff;
- line-height:1.9;
-}
-
-.warning{
- color:#b9c9df;
- font-size:12px;
- line-height:1.7;
-}
-
-footer{
+.result{
  text-align:center;
- color:#66819e;
- font-size:11px;
- padding:22px;
- letter-spacing:2px;
+ padding:22px 10px;
+ border-radius:10px;
+ background:#071322;
+ border:1px solid #00dfff33;
 }
-
-@media(max-width:480px){
- .container{padding:12px}
- header h1{font-size:27px}
- .card{padding:15px}
+.result strong{
+ display:block;
+ font-size:27px;
+ color:#00eaff;
+ margin-top:10px;
+}
+.muted{color:#8299b5;font-size:12px}
+#signal{font-size:32px}
+#signal.higher{color:#00ffad}
+#signal.lower{color:#ff557d}
+#signal.wait{color:#ffcf5a}
+.meter{
+ height:9px;
+ background:#172438;
+ border-radius:10px;
+ overflow:hidden;
+ margin-top:12px;
+}
+#strengthBar{
+ height:100%;
+ width:0%;
+ background:linear-gradient(90deg,#007fff,#00ffd0);
+ transition:width .4s;
+}
+#chart{
+ width:100%;
+ height:260px;
+ display:block;
+ background:#060d18;
+ border-radius:8px;
+}
+#connection{color:#ffcf5a}
+#price{font-size:25px;color:#00eaff}
+table{width:100%;border-collapse:collapse;font-size:12px}
+td,th{padding:10px 5px;border-bottom:1px solid #203047;text-align:left}
+th{color:#00dfff}
+.good{color:#00ffad}
+.bad{color:#ff557d}
+footer{text-align:center;color:#61758f;font-size:11px;padding:20px}
+@media(max-width:600px){
+ .grid{grid-template-columns:repeat(2,1fr)}
+ #signal{font-size:25px}
 }
 </style>
 </head>
@@ -197,343 +125,399 @@ footer{
 <body>
 
 <header>
- <h1>CFNF BOT</h1>
- <p>PRECISION PATTERN SCANNER</p>
+<h1>CFNF BOT</h1>
+<p>LIVE MARKET INTELLIGENCE SYSTEM</p>
 </header>
 
-<div class="container">
+<main>
 
- <div class="card">
-  <h2>MARKET SCANNER</h2>
+<section class="panel">
+<h2>MARKET SCANNER</h2>
 
-  <label>Currency Pair</label>
-  <select id="pair">
-   <option>EUR/USD</option>
-   <option>GBP/USD</option>
-   <option>USD/JPY</option>
-   <option>EUR/GBP</option>
-   <option>AUD/USD</option>
-   <option>USD/CHF</option>
-   <option>GBP/JPY</option>
-  </select>
-
-  <label>Chart Timeframe</label>
-  <select id="timeframe">
-   <option value="1min">1 Minute</option>
-   <option value="5min">5 Minutes</option>
-   <option value="15min">15 Minutes</option>
-   <option value="1h">1 Hour</option>
-  </select>
-
-  <label>Trade Expiry</label>
-  <select id="expiry">
-   <option value="3">3 Seconds</option>
-   <option value="5">5 Seconds</option>
-   <option value="10">10 Seconds</option>
-   <option value="15">15 Seconds</option>
-   <option value="30">30 Seconds</option>
-  </select>
-
-  <button id="scanButton" onclick="scanMarket()">
-   SCAN MARKET
-  </button>
-
-  <div class="status" id="status">
-   Scanner ready. Press SCAN MARKET.
-  </div>
- </div>
-
- <div class="card">
-  <h2>SCANNER RESULT</h2>
-
-  <div class="signal">
-   <small id="signalPair">EUR/USD</small>
-   <h3 id="signal">WAIT</h3>
-   <p id="pattern">Waiting for scan...</p>
-
-   <div class="meter">
-    <div id="meterFill"></div>
-   </div>
-
-   <strong id="strength">0/100</strong>
-   <p style="color:#999;font-size:11px">
-    Technical alignment score — not win probability
-   </p>
-  </div>
- </div>
-
- <div class="card">
-  <h2>MARKET INFORMATION</h2>
-
-  <div class="grid">
-   <div class="stat">
-    <small>Latest Candle Close</small>
-    <strong id="price">--</strong>
-   </div>
-
-   <div class="stat">
-    <small>RSI (14)</small>
-    <strong id="rsi">--</strong>
-   </div>
-
-   <div class="stat">
-    <small>EMA 9</small>
-    <strong id="ema9">--</strong>
-   </div>
-
-   <div class="stat">
-    <small>EMA 21</small>
-    <strong id="ema21">--</strong>
-   </div>
-  </div>
- </div>
-
- <div class="card">
-  <h2>SIGNAL HISTORY</h2>
-  <div class="history" id="history">
-   No scans performed yet.
-  </div>
- </div>
-
- <div class="card">
-  <h2>DATA CONNECTION</h2>
-  <p class="warning">
-   Connected market feed: Twelve Data via CFNF Cloudflare Worker.
-   This is standard Forex data, not Pocket Option OTC data.
-   OTC scanning will require a compatible OTC data source.
-  </p>
- </div>
-
- <div class="card">
-  <p class="warning">
-   CFNF BOT is an experimental technical analysis tool.
-   Signals are not guaranteed. Always test using a demo account.
-   The user makes all trading decisions manually.
-  </p>
- </div>
-
+<div class="grid">
+<div>
+<label>TRADING PAIR</label>
+<select id="pair">
+<option value="EURUSD_otc">EUR/USD OTC</option>
+<option value="GBPUSD_otc">GBP/USD OTC</option>
+<option value="USDJPY_otc">USD/JPY OTC</option>
+<option value="EURGBP_otc">EUR/GBP OTC</option>
+<option value="AUDUSD_otc">AUD/USD OTC</option>
+<option value="USDCHF_otc">USD/CHF OTC</option>
+<option value="GBPJPY_otc">GBP/JPY OTC</option>
+</select>
 </div>
 
-<footer>
- CFNF BOT · MANUAL SCANNER · VERSION 2
-</footer>
+<div>
+<label>CHART TIMEFRAME</label>
+<select id="timeframe">
+<option value="3">3 seconds</option>
+<option value="5" selected>5 seconds</option>
+<option value="10">10 seconds</option>
+<option value="15">15 seconds</option>
+<option value="30">30 seconds</option>
+</select>
+</div>
+
+<div>
+<label>TRADE EXPIRY</label>
+<select id="expiry">
+<option>3 seconds</option>
+<option selected>5 seconds</option>
+<option>10 seconds</option>
+<option>15 seconds</option>
+<option>30 seconds</option>
+</select>
+</div>
+</div>
+
+<br>
+<button id="scanButton">SCAN MARKET</button>
+<p class="muted" id="scanStatus">Waiting for manual scan.</p>
+</section>
+
+<section class="panel">
+<h2>LIVE MARKET</h2>
+<div class="grid">
+<div class="result">
+<span class="muted">LIVE PRICE</span>
+<strong id="price">--</strong>
+</div>
+<div class="result">
+<span class="muted">MARKET PAIR</span>
+<strong id="displayPair">EUR/USD OTC</strong>
+</div>
+<div class="result">
+<span class="muted">DATA CONNECTION</span>
+<strong id="connection">WAITING</strong>
+</div>
+</div>
+</section>
+
+<section class="panel">
+<h2>LIVE CHART</h2>
+<canvas id="chart"></canvas>
+<p class="muted" id="chartInfo">Waiting for Pocket Option tick data.</p>
+</section>
+
+<section class="panel">
+<h2>SCANNER RESULT</h2>
+<div class="result">
+<span class="muted">MARKET DIRECTION</span>
+<strong id="signal" class="wait">WAIT</strong>
+<p id="pattern" class="muted">No analysis performed</p>
+</div>
+
+<div class="grid">
+<div class="result">
+<span class="muted">SIGNAL STRENGTH</span>
+<strong id="strength">0%</strong>
+<div class="meter"><div id="strengthBar"></div></div>
+</div>
+<div class="result">
+<span class="muted">RSI 14</span>
+<strong id="rsi">--</strong>
+</div>
+<div class="result">
+<span class="muted">EMA 9 / 21</span>
+<strong id="ema">--</strong>
+</div>
+</div>
+</section>
+
+<section class="panel">
+<h2>SIGNAL HISTORY</h2>
+<table>
+<thead>
+<tr><th>TIME</th><th>PAIR</th><th>SIGNAL</th><th>STRENGTH</th></tr>
+</thead>
+<tbody id="history">
+<tr><td colspan="4" class="muted">No signals yet.</td></tr>
+</tbody>
+</table>
+</section>
+
+<section class="panel">
+<h2>SYSTEM INFORMATION</h2>
+<p class="muted">Feed: Pocket Option Chart Bridge</p>
+<p class="muted">Mode: Manual signal scanning</p>
+<p class="muted">Execution: Manual trading only</p>
+<p class="muted">No automatic trades are placed.</p>
+<p class="muted" id="dataStatus">Waiting for live chart data.</p>
+</section>
+
+</main>
+
+<footer>CFNF BOT · SIGNAL-ONLY SYSTEM · DEMO TESTING</footer>
 
 <script>
+const $ = id => document.getElementById(id);
 
-const WORKER =
-"https://cfnf-market-feed.kartiercrowne.workers.dev";
-
+let latestPrices = {};
+let candles = [];
+let lastTickTime = {};
 let history = [];
 
-function ema(values,period){
- let multiplier=2/(period+1);
- let result=values[0];
+function selectedPair(){
+ return $("pair").value;
+}
 
+function pairName(symbol){
+ return symbol.replace("_otc","").replace(/(.*)(...)/,"$1/$2")+" OTC";
+}
+
+function receiveMarket(data){
+ if(!data || typeof data !== "object") return;
+
+ Object.values(data).forEach(item=>{
+  if(!item || !item.symbol || !Number.isFinite(Number(item.price))) return;
+
+  const symbol = item.symbol;
+  const timestamp = Number(item.timestamp || item.receivedAt || Date.now());
+  const price = Number(item.price);
+
+  if(!symbol || !Number.isFinite(price)) return;
+
+  latestPrices[symbol] = {price,timestamp};
+
+  if(symbol === selectedPair()){
+   $("price").textContent = price.toFixed(5);
+   $("connection").textContent = "CONNECTED";
+   $("connection").className = "good";
+   $("displayPair").textContent = pairName(symbol);
+   $("dataStatus").textContent = "Live Pocket Option price received.";
+   addTick(symbol,price,timestamp);
+  }
+ });
+}
+
+window.addEventListener("message",event=>{
+ if(event.source !== window) return;
+ const message = event.data;
+
+ if(message?.source !== "CFNF_CHART_BRIDGE") return;
+
+ if(message.type === "MARKET_DATA"){
+  receiveMarket(message.latestMarket || {});
+ }
+});
+
+function addTick(symbol,price,timestamp){
+ if(lastTickTime[symbol] === timestamp) return;
+ lastTickTime[symbol] = timestamp;
+
+ const seconds = Number($("timeframe").value);
+ const bucket = Math.floor(timestamp / (seconds*1000))*seconds*1000;
+
+ let candle = candles[candles.length-1];
+
+ if(!candle || candle.time !== bucket){
+  candle = {
+   time:bucket,
+   open:price,
+   high:price,
+   low:price,
+   close:price
+  };
+  candles.push(candle);
+  if(candles.length>150) candles.shift();
+ }else{
+  candle.high=Math.max(candle.high,price);
+  candle.low=Math.min(candle.low,price);
+  candle.close=price;
+ }
+
+ drawChart();
+ $("chartInfo").textContent =
+  candles.length+" chart candles collected. More data is needed for analysis.";
+}
+
+function drawChart(){
+ const canvas=$("chart");
+ const rect=canvas.getBoundingClientRect();
+ const ratio=window.devicePixelRatio||1;
+ canvas.width=rect.width*ratio;
+ canvas.height=260*ratio;
+
+ const ctx=canvas.getContext("2d");
+ ctx.scale(ratio,ratio);
+
+ const w=rect.width,h=260;
+ ctx.clearRect(0,0,w,h);
+
+ if(!candles.length) return;
+
+ const visible=candles.slice(-55);
+ const max=Math.max(...visible.map(c=>c.high));
+ const min=Math.min(...visible.map(c=>c.low));
+ const range=max-min || 0.00001;
+ const step=w/visible.length;
+
+ ctx.strokeStyle="#172b40";
+ ctx.lineWidth=1;
+
+ for(let i=0;i<5;i++){
+  const y=i*h/4;
+  ctx.beginPath();
+  ctx.moveTo(0,y);
+  ctx.lineTo(w,y);
+  ctx.stroke();
+ }
+
+ visible.forEach((c,i)=>{
+  const x=i*step+step/2;
+  const high=h-(c.high-min)/range*h+8;
+  const low=h-(c.low-min)/range*h+8;
+  const open=h-(c.open-min)/range*h+8;
+  const close=h-(c.close-min)/range*h+8;
+  const rising=c.close>=c.open;
+  const color=rising?"#00ffad":"#ff557d";
+
+  ctx.strokeStyle=color;
+  ctx.fillStyle=color;
+  ctx.lineWidth=1.5;
+
+  ctx.beginPath();
+  ctx.moveTo(x,high);
+  ctx.lineTo(x,low);
+  ctx.stroke();
+
+  const bodyHeight=Math.max(2,Math.abs(close-open));
+  ctx.fillRect(x-step*.3,Math.min(open,close),step*.6,bodyHeight);
+ });
+}
+
+function ema(values,period){
+ if(values.length<period) return null;
+ let result=values[0];
+ const multiplier=2/(period+1);
  for(let i=1;i<values.length;i++){
   result=(values[i]-result)*multiplier+result;
  }
-
  return result;
 }
 
-function rsi(values){
- let gains=0;
- let losses=0;
+function calculateRSI(values,period=14){
+ if(values.length<=period) return null;
+ let gains=0,losses=0;
 
- for(let i=values.length-14;i<values.length;i++){
-  let change=values[i]-values[i-1];
-
+ for(let i=values.length-period;i<values.length;i++){
+  const change=values[i]-values[i-1];
   if(change>0) gains+=change;
-  else losses-=change;
+  else loss-=change;
  }
 
- let avgGain=gains/14;
- let avgLoss=losses/14;
-
- if(avgLoss===0) return 100;
-
- return 100-(100/(1+(avgGain/avgLoss)));
+ if(losses===0) return 100;
+ const rs=(gains/period)/(losses/period);
+ return 100-(100/(1+rs));
 }
 
-function detectPattern(candles){
+function scanMarket(){
+ const pair=selectedPair();
+ const priceData=latestPrices[pair];
 
- const a=candles[candles.length-2];
- const b=candles[candles.length-1];
-
- const body=Math.abs(b.close-b.open);
- const range=b.high-b.low;
-
- if(range===0){
-  return "No clear pattern";
+ if(!priceData){
+  $("scanStatus").textContent="No live price received for this pair.";
+  return;
  }
 
- const upper=b.high-Math.max(b.open,b.close);
- const lower=Math.min(b.open,b.close)-b.low;
-
- if(body/range<0.1){
-  return "Doji";
+ if(candles.length<22){
+  $("scanStatus").textContent=
+   "Collecting chart data: "+candles.length+"/22 candles. Keep Pocket Option open.";
+  return;
  }
 
- if(lower>body*2 && upper<body){
-  return "Bullish Pin Bar";
- }
+ const closes=candles.map(c=>c.close);
+ const fast=ema(closes,9);
+ const slow=ema(closes,21);
+ const rsiValue=calculateRSI(closes);
 
- if(upper>body*2 && lower<body){
-  return "Bearish Pin Bar";
- }
+ if(fast===null || slow===null || rsiValue===null) return;
 
- if(a.close<a.open &&
-    b.close>b.open &&
-    b.close>a.open &&
-    b.open<a.close){
-  return "Bullish Engulfing";
- }
+ const previous=candles[candles.length-2];
+ const current=candles[candles.length-1];
 
- if(a.close>a.open &&
-    b.close<b.open &&
-    b.close<a.open &&
-    b.open>a.close){
-  return "Bearish Engulfing";
- }
+ let score=0;
+ let direction="WAIT";
+ let reasons=[];
 
- return "No recognised pattern";
+ if(fast>slow){score++;reasons.push("EMA bullish");}
+ if(fast<slow){score--;reasons.push("EMA bearish");}
+ if(current.close>current.open){score++;reasons.push("Bullish candle");}
+ if(current.close<current.open){score--;reasons.push("Bearish candle");}
+ if(rsiValue<35){score++;reasons.push("RSI oversold");}
+ if(rsiValue>65){score--;reasons.push("RSI overbought");}
+
+ if(score>=2) direction="HIGHER";
+ if(score<=-2) direction="LOWER";
+
+ const strength=Math.round(Math.min(95,Math.abs(score)/3*100));
+
+ let pattern="No clear candle pattern";
+ const body=Math.abs(current.close-current.open);
+ const range=current.high-current.low;
+
+ if(range>0 && body/range<0.12) pattern="Doji";
+ else if(current.close>current.open && previous.close<previous.open &&
+ current.close>previous.open && current.open<previous.close)
+ pattern="Bullish engulfing";
+ else if(current.close<current.open && previous.close>previous.open &&
+ current.close<previous.open && current.open>previous.close)
+ pattern="Bearish engulfing";
+
+ $("signal").textContent=direction;
+ $("signal").className=direction.toLowerCase();
+ $("pattern").textContent=pattern+" · "+reasons.join(" · ");
+ $("strength").textContent=strength+"%";
+ $("strengthBar").style.width=strength+"%";
+ $("rsi").textContent=rsiValue.toFixed(1);
+ $("ema").textContent=fast.toFixed(5)+" / "+slow.toFixed(5);
+ $("scanStatus").textContent="Manual scan completed.";
+
+ if(direction!=="WAIT"){
+  history.unshift({
+   time:new Date().toLocaleTimeString(),
+   pair:pairName(pair),
+   signal:direction,
+   strength
+  });
+  history=history.slice(0,15);
+  renderHistory();
+ }
 }
 
-function addHistory(signal,pair,pattern,strength){
-
- let time=new Date().toLocaleTimeString();
-
- history.unshift(
-  `${time} | ${pair} | ${signal} | ${pattern} | ${strength}/100`
- );
-
- history=history.slice(0,12);
-
- document.getElementById("history").innerHTML=
-  history.join("<br>");
+function renderHistory(){
+ $("history").innerHTML=history.map(item=>`
+ <tr>
+ <td>${item.time}</td>
+ <td>${item.pair}</td>
+ <td class="${item.signal==="HIGHER"?"good":"bad"}">${item.signal}</td>
+ <td>${item.strength}%</td>
+ </tr>`).join("");
 }
 
-async function scanMarket(){
+$("scanButton").addEventListener("click",scanMarket);
 
- const button=document.getElementById("scanButton");
- const status=document.getElementById("status");
+$("pair").addEventListener("change",()=>{
+ candles=[];
+ $("price").textContent="--";
+ $("connection").textContent="WAITING";
+ $("connection").className="";
+ $("signal").textContent="WAIT";
+ $("signal").className="wait";
+ $("chartInfo").textContent="Collecting fresh data for selected pair.";
+ drawChart();
+});
 
- const pair=document.getElementById("pair").value;
- const timeframe=document.getElementById("timeframe").value;
+$("timeframe").addEventListener("change",()=>{
+ candles=[];
+ $("signal").textContent="WAIT";
+ $("signal").className="wait";
+ $("chartInfo").textContent="New timeframe selected. Collecting fresh candles.";
+ drawChart();
+});
 
- button.disabled=true;
- button.textContent="SCANNING...";
- status.textContent="Retrieving market candles...";
-
- try{
-
-  const url=
-   `${WORKER}?symbol=${encodeURIComponent(pair)}&interval=${encodeURIComponent(timeframe)}`;
-
-  const response=await fetch(url);
-
-  const data=await response.json();
-
-  if(!response.ok){
-   throw new Error(data.error||"Market data unavailable");
-  }
-
-  if(!data.candles || data.candles.length<22){
-   throw new Error("Not enough candles for analysis");
-  }
-
-  const candles=data.candles;
-  const closes=candles.map(c=>c.close);
-
-  const fastEMA=ema(closes,9);
-  const slowEMA=ema(closes,21);
-  const currentRSI=rsi(closes);
-  const pattern=detectPattern(candles);
-
-  let bullish=0;
-  let bearish=0;
-
-  if(fastEMA>slowEMA) bullish+=2;
-  if(fastEMA<slowEMA) bearish+=2;
-
-  if(currentRSI>50 && currentRSI<70) bullish++;
-  if(currentRSI<50 && currentRSI>30) bearish++;
-
-  if(pattern==="Bullish Pin Bar" ||
-     pattern==="Bullish Engulfing") bullish+=2;
-
-  if(pattern==="Bearish Pin Bar" ||
-     pattern==="Bearish Engulfing") bearish+=2;
-
-  let signal="WAIT";
-  let strength=0;
-
-  if(bullish>=4 && bullish>bearish){
-   signal="HIGHER";
-   strength=Math.min(95,50+(bullish-bearish)*12);
-  }
-
-  else if(bearish>=4 && bearish>bullish){
-   signal="LOWER";
-   strength=Math.min(95,50+(bearish-bullish)*12);
-  }
-
-  else{
-   signal="WAIT";
-   strength=0;
-  }
-
-  document.getElementById("signal").textContent=signal;
-
-  document.getElementById("signal").className=
-   signal==="HIGHER"?"higher":
-   signal==="LOWER"?"lower":"wait";
-
-  document.getElementById("signalPair").textContent=pair;
-
-  document.getElementById("pattern").textContent=pattern;
-
-  document.getElementById("strength").textContent=
-   strength+"/100";
-
-  document.getElementById("meterFill").style.width=
-   strength+"%";
-
-  document.getElementById("price").textContent=
-   data.price;
-
-  document.getElementById("rsi").textContent=
-   currentRSI.toFixed(2);
-
-  document.getElementById("ema9").textContent=
-   fastEMA.toFixed(5);
-
-  document.getElementById("ema21").textContent=
-   slowEMA.toFixed(5);
-
-  addHistory(signal,pair,pattern,strength);
-
-  status.textContent=
-   "Scan complete · "+new Date().toLocaleTimeString();
-
- }catch(error){
-
-  status.textContent="ERROR: "+error.message;
-
-  document.getElementById("signal").textContent="WAIT";
-  document.getElementById("signal").className="wait";
-  document.getElementById("pattern").textContent=
-   "Analysis unavailable";
-
- }finally{
-
-  button.disabled=false;
-  button.textContent="SCAN MARKET";
-
- }
-
-}
-
+window.addEventListener("resize",drawChart);
 </script>
 
 </body>
