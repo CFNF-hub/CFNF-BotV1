@@ -2,426 +2,518 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CFNF BOT - Stage 2 Live</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CFNF BOT</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080b12;color:#eee;font-family:Arial,sans-serif;padding:16px}
-.container{max-width:850px;margin:auto}
-header{text-align:center;padding:20px}
-h1{color:#e5b94f;font-size:32px;margin:5px}
-.sub{color:#9299a8}
-.panel{background:#121824;border:1px solid #293346;border-radius:14px;padding:17px;margin:13px 0}
-label{display:block;color:#aaa;margin:12px 0 6px}
-select,button{width:100%;padding:13px;border-radius:8px;border:1px solid #39465c;background:#0c121d;color:white;font-size:16px}
-button{background:#d8a936;color:#111;font-weight:bold;border:0;margin-top:15px}
-button:active{opacity:.8}
-button:disabled{opacity:.5}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.metric{background:#0c121d;padding:13px;border-radius:9px;min-width:0}
-.metric small{color:#9299a8;display:block;margin-bottom:7px}
-.value{font-size:19px;font-weight:bold;overflow-wrap:anywhere}
-.signal{text-align:center;padding:22px;border-radius:12px;background:#0c121d}
-.signal h2{font-size:34px;margin:8px}
-.higher{color:#39d98a}
-.lower{color:#ff6565}
-.wait{color:#e5b94f}
-.history{font-size:13px;color:#b8c0ce;line-height:1.8}
-.status{font-size:13px;margin-top:10px}
-.good{color:#39d98a}
-.bad{color:#ff6565}
-.warn{color:#e5b94f}
-footer{text-align:center;color:#70798a;font-size:12px;padding:20px;line-height:1.7}
+
+body{
+ margin:0;
+ background:#080808;
+ color:#fff;
+ font-family:Arial,sans-serif;
+}
+
+header{
+ background:#111;
+ border-bottom:2px solid #c9a227;
+ padding:22px 15px;
+ text-align:center;
+}
+
+header h1{
+ margin:0;
+ color:#d4af37;
+ font-size:30px;
+ letter-spacing:4px;
+}
+
+header p{
+ color:#aaa;
+ margin:7px 0 0;
+ font-size:12px;
+ letter-spacing:2px;
+}
+
+.container{
+ max-width:850px;
+ margin:auto;
+ padding:18px;
+}
+
+.card{
+ background:#141414;
+ border:1px solid #333;
+ border-radius:12px;
+ padding:18px;
+ margin-bottom:16px;
+}
+
+h2{
+ color:#d4af37;
+ font-size:17px;
+ margin-top:0;
+}
+
+label{
+ display:block;
+ color:#aaa;
+ font-size:13px;
+ margin-bottom:7px;
+}
+
+select{
+ width:100%;
+ padding:13px;
+ background:#090909;
+ border:1px solid #555;
+ border-radius:7px;
+ color:white;
+ font-size:15px;
+ margin-bottom:15px;
+}
+
+button{
+ width:100%;
+ padding:16px;
+ background:linear-gradient(90deg,#a77c14,#f0cf58);
+ color:#000;
+ font-weight:bold;
+ font-size:17px;
+ border:none;
+ border-radius:8px;
+ cursor:pointer;
+}
+
+button:disabled{
+ opacity:.5;
+ cursor:wait;
+}
+
+.status{
+ color:#aaa;
+ font-size:13px;
+ margin-top:12px;
+ text-align:center;
+}
+
+.signal{
+ text-align:center;
+ padding:22px 10px;
+ border:1px solid #444;
+ border-radius:10px;
+}
+
+.signal h3{
+ font-size:34px;
+ margin:5px;
+}
+
+.wait{color:#aaa}
+.higher{color:#22d477}
+.lower{color:#ff5555}
+
+.meter{
+ height:13px;
+ background:#333;
+ border-radius:20px;
+ overflow:hidden;
+ margin:15px 0 7px;
+}
+
+.meter div{
+ height:100%;
+ width:0%;
+ background:linear-gradient(90deg,#c49a24,#ffe17a);
+ transition:width .3s;
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+
+.stat{
+ background:#090909;
+ padding:13px;
+ border-radius:8px;
+}
+
+.stat small{
+ color:#999;
+ display:block;
+ margin-bottom:7px;
+}
+
+.stat strong{
+ color:#d4af37;
+ font-size:17px;
+}
+
+.history{
+ font-size:13px;
+ color:#ddd;
+ line-height:1.8;
+}
+
+.warning{
+ color:#ffcc66;
+ font-size:12px;
+ line-height:1.6;
+}
+
+footer{
+ text-align:center;
+ color:#666;
+ font-size:11px;
+ padding:20px;
+}
 </style>
 </head>
+
 <body>
-<div class="container">
 
 <header>
-<h1>CFNF BOT</h1>
-<div class="sub">STAGE 2 • LIVE FOREX SIGNAL ANALYSIS</div>
-<div id="connection" class="status warn">Connecting to market feed...</div>
+ <h1>CFNF BOT</h1>
+ <p>PRECISION PATTERN SCANNER</p>
 </header>
 
-<div class="panel">
-<label>Forex currency pair</label>
-<select id="pair">
-<option>EUR/USD</option>
-<option>GBP/USD</option>
-<option>USD/JPY</option>
-<option>EUR/GBP</option>
-<option>AUD/USD</option>
-<option>USD/CHF</option>
-<option>GBP/JPY</option>
-</select>
+<div class="container">
 
-<label>Analysis timeframe</label>
-<select id="timeframe">
-<option value="1min">1 minute</option>
-<option value="5min">5 minutes</option>
-<option value="15min">15 minutes</option>
-<option value="1h">1 hour</option>
-</select>
+ <div class="card">
+  <h2>MARKET SCANNER</h2>
 
-<label>Trade expiry (seconds)</label>
-<select id="expiry">
-<option value="3">3 seconds</option>
-<option value="5" selected>5 seconds</option>
-<option value="10">10 seconds</option>
-<option value="15">15 seconds</option>
-<option value="30">30 seconds</option>
-</select>
+  <label>Currency Pair</label>
+  <select id="pair">
+   <option>EUR/USD</option>
+   <option>GBP/USD</option>
+   <option>USD/JPY</option>
+   <option>EUR/GBP</option>
+   <option>AUD/USD</option>
+   <option>USD/CHF</option>
+   <option>GBP/JPY</option>
+  </select>
 
-<button id="toggle">START AUTO ANALYSIS</button>
-<div id="message" class="status">Press start to begin market analysis.</div>
-</div>
+  <label>Chart Timeframe</label>
+  <select id="timeframe">
+   <option value="1min">1 Minute</option>
+   <option value="5min">5 Minutes</option>
+   <option value="15min">15 Minutes</option>
+   <option value="1h">1 Hour</option>
+  </select>
 
-<div class="panel signal">
-<div class="sub">LATEST SIGNAL</div>
-<h2 id="signal" class="wait">WAIT</h2>
-<div id="reason">Waiting for market data.</div>
-</div>
+  <label>Trade Expiry</label>
+  <select id="expiry">
+   <option value="3">3 Seconds</option>
+   <option value="5">5 Seconds</option>
+   <option value="10">10 Seconds</option>
+   <option value="15">15 Seconds</option>
+   <option value="30">30 Seconds</option>
+  </select>
 
-<div class="panel">
-<div class="grid">
-<div class="metric">
-<small>LIVE MARKET PRICE</small>
-<div class="value" id="price">--</div>
-</div>
-<div class="metric">
-<small>EXPIRY</small>
-<div class="value" id="expiryDisplay">5 seconds</div>
-</div>
-<div class="metric">
-<small>RSI (14)</small>
-<div class="value" id="rsi">--</div>
-</div>
-<div class="metric">
-<small>EMA 9 / EMA 21</small>
-<div class="value" id="ema">--</div>
-</div>
-<div class="metric">
-<small>DATA SOURCE</small>
-<div class="value">Twelve Data</div>
-</div>
-<div class="metric">
-<small>TIMEFRAME</small>
-<div class="value" id="timeframeDisplay">1 minute</div>
-</div>
-</div>
-</div>
+  <button id="scanButton" onclick="scanMarket()">
+   SCAN MARKET
+  </button>
 
-<div class="panel">
-<strong>Market update</strong>
-<p id="updated" class="sub">No market data received yet.</p>
-<p id="candleTime" class="sub">Latest candle: --</p>
-<p id="candleCount" class="sub">Candles received: 0</p>
-</div>
+  <div class="status" id="status">
+   Scanner ready. Press SCAN MARKET.
+  </div>
+ </div>
 
-<div class="panel">
-<strong>Signal explanation</strong>
-<p id="explanation" class="sub">
-Waiting for sufficient market data.
-</p>
-</div>
+ <div class="card">
+  <h2>SCANNER RESULT</h2>
 
-<div class="panel">
-<strong>Signal history</strong>
-<div id="history" class="history">No signals yet.</div>
+  <div class="signal">
+   <small id="signalPair">EUR/USD</small>
+   <h3 id="signal">WAIT</h3>
+   <p id="pattern">Waiting for scan...</p>
+
+   <div class="meter">
+    <div id="meterFill"></div>
+   </div>
+
+   <strong id="strength">0/100</strong>
+   <p style="color:#999;font-size:11px">
+    Technical alignment score — not win probability
+   </p>
+  </div>
+ </div>
+
+ <div class="card">
+  <h2>MARKET INFORMATION</h2>
+
+  <div class="grid">
+   <div class="stat">
+    <small>Latest Candle Close</small>
+    <strong id="price">--</strong>
+   </div>
+
+   <div class="stat">
+    <small>RSI (14)</small>
+    <strong id="rsi">--</strong>
+   </div>
+
+   <div class="stat">
+    <small>EMA 9</small>
+    <strong id="ema9">--</strong>
+   </div>
+
+   <div class="stat">
+    <small>EMA 21</small>
+    <strong id="ema21">--</strong>
+   </div>
+  </div>
+ </div>
+
+ <div class="card">
+  <h2>SIGNAL HISTORY</h2>
+  <div class="history" id="history">
+   No scans performed yet.
+  </div>
+ </div>
+
+ <div class="card">
+  <h2>DATA CONNECTION</h2>
+  <p class="warning">
+   Connected market feed: Twelve Data via CFNF Cloudflare Worker.
+   This is standard Forex data, not Pocket Option OTC data.
+   OTC scanning will require a compatible OTC data source.
+  </p>
+ </div>
+
+ <div class="card">
+  <p class="warning">
+   CFNF BOT is an experimental technical analysis tool.
+   Signals are not guaranteed. Always test using a demo account.
+   The user makes all trading decisions manually.
+  </p>
+ </div>
+
 </div>
 
 <footer>
-MARKET DATA: TWELVE DATA<br>
-Candle-based analysis is not a guaranteed prediction.
-Second-based expiry signals are experimental and unvalidated.
-Educational demo only. No automatic trading.
+ CFNF BOT · MANUAL SCANNER · VERSION 2
 </footer>
 
-</div>
-
 <script>
-const $ = id => document.getElementById(id);
 
-const API_URL =
-"https://cfnf-market-feed.kartiercrowne.workers.dev/";
+const WORKER =
+"https://cfnf-market-feed.kartiercrowne.workers.dev";
 
-const REFRESH_MS = 120000;
-
-let running = false;
-let timer = null;
-let prices = [];
 let history = [];
-let lastSignalKey = "";
-let requestNumber = 0;
 
-const timeframeNames = {
-  "1min": "1 minute",
-  "5min": "5 minutes",
-  "15min": "15 minutes",
-  "1h": "1 hour"
-};
+function ema(values,period){
+ let multiplier=2/(period+1);
+ let result=values[0];
 
-function ema(data, period) {
-  if (data.length < period) return null;
+ for(let i=1;i<values.length;i++){
+  result=(values[i]-result)*multiplier+result;
+ }
 
-  let value = data[0];
-  const multiplier = 2 / (period + 1);
+ return result;
+}
 
-  for (let i = 1; i < data.length; i++) {
-    value += (data[i] - value) * multiplier;
+function rsi(values){
+ let gains=0;
+ let losses=0;
+
+ for(let i=values.length-14;i<values.length;i++){
+  let change=values[i]-values[i-1];
+
+  if(change>0) gains+=change;
+  else losses-=change;
+ }
+
+ let avgGain=gains/14;
+ let avgLoss=losses/14;
+
+ if(avgLoss===0) return 100;
+
+ return 100-(100/(1+(avgGain/avgLoss)));
+}
+
+function detectPattern(candles){
+
+ const a=candles[candles.length-2];
+ const b=candles[candles.length-1];
+
+ const body=Math.abs(b.close-b.open);
+ const range=b.high-b.low;
+
+ if(range===0){
+  return "No clear pattern";
+ }
+
+ const upper=b.high-Math.max(b.open,b.close);
+ const lower=Math.min(b.open,b.close)-b.low;
+
+ if(body/range<0.1){
+  return "Doji";
+ }
+
+ if(lower>body*2 && upper<body){
+  return "Bullish Pin Bar";
+ }
+
+ if(upper>body*2 && lower<body){
+  return "Bearish Pin Bar";
+ }
+
+ if(a.close<a.open &&
+    b.close>b.open &&
+    b.close>a.open &&
+    b.open<a.close){
+  return "Bullish Engulfing";
+ }
+
+ if(a.close>a.open &&
+    b.close<b.open &&
+    b.close<a.open &&
+    b.open>a.close){
+  return "Bearish Engulfing";
+ }
+
+ return "No recognised pattern";
+}
+
+function addHistory(signal,pair,pattern,strength){
+
+ let time=new Date().toLocaleTimeString();
+
+ history.unshift(
+  `${time} | ${pair} | ${signal} | ${pattern} | ${strength}/100`
+ );
+
+ history=history.slice(0,12);
+
+ document.getElementById("history").innerHTML=
+  history.join("<br>");
+}
+
+async function scanMarket(){
+
+ const button=document.getElementById("scanButton");
+ const status=document.getElementById("status");
+
+ const pair=document.getElementById("pair").value;
+ const timeframe=document.getElementById("timeframe").value;
+
+ button.disabled=true;
+ button.textContent="SCANNING...";
+ status.textContent="Retrieving market candles...";
+
+ try{
+
+  const url=
+   `${WORKER}?symbol=${encodeURIComponent(pair)}&interval=${encodeURIComponent(timeframe)}`;
+
+  const response=await fetch(url);
+
+  const data=await response.json();
+
+  if(!response.ok){
+   throw new Error(data.error||"Market data unavailable");
   }
 
-  return value;
-}
-
-function rsi(data, period = 14) {
-  if (data.length < period + 1) return null;
-
-  let gains = 0;
-  let losses = 0;
-
-  for (let i = data.length - period; i < data.length; i++) {
-    const change = data[i] - data[i - 1];
-
-    if (change > 0) gains += change;
-    else losses -= change;
+  if(!data.candles || data.candles.length<22){
+   throw new Error("Not enough candles for analysis");
   }
 
-  if (losses === 0) return 100;
+  const candles=data.candles;
+  const closes=candles.map(c=>c.close);
 
-  const rs = gains / losses;
-  return 100 - (100 / (1 + rs));
-}
+  const fastEMA=ema(closes,9);
+  const slowEMA=ema(closes,21);
+  const currentRSI=rsi(closes);
+  const pattern=detectPattern(candles);
 
-function setStatus(message, type = "warn") {
-  $("connection").textContent = message;
-  $("connection").className = "status " + type;
-}
+  let bullish=0;
+  let bearish=0;
 
-function resetSignal(message) {
-  $("signal").textContent = "WAIT";
-  $("signal").className = "wait";
-  $("reason").textContent = message;
-  $("rsi").textContent = "--";
-  $("ema").textContent = "--";
-  $("explanation").textContent = message;
-}
+  if(fastEMA>slowEMA) bullish+=2;
+  if(fastEMA<slowEMA) bearish+=2;
 
-async function loadMarketData() {
-  const currentRequest = ++requestNumber;
-  const pair = $("pair").value;
-  const interval = $("timeframe").value;
+  if(currentRSI>50 && currentRSI<70) bullish++;
+  if(currentRSI<50 && currentRSI>30) bearish++;
 
-  setStatus("Requesting market data...", "warn");
-  $("message").textContent = "Fetching " + pair + "...";
+  if(pattern==="Bullish Pin Bar" ||
+     pattern==="Bullish Engulfing") bullish+=2;
 
-  try {
-    const url = new URL(API_URL);
-    url.searchParams.set("symbol", pair);
-    url.searchParams.set("interval", interval);
+  if(pattern==="Bearish Pin Bar" ||
+     pattern==="Bearish Engulfing") bearish+=2;
 
-    const response = await fetch(url.toString(), {
-      method: "GET",
-      cache: "no-store"
-    });
+  let signal="WAIT";
+  let strength=0;
 
-    const data = await response.json();
-
-    if (currentRequest !== requestNumber) return;
-
-    if (!response.ok || data.error) {
-      throw new Error(data.error || "Market feed error");
-    }
-
-    if (
-      !Array.isArray(data.candles) ||
-      data.candles.length < 22
-    ) {
-      throw new Error("Not enough candles for analysis.");
-    }
-
-    const closes = data.candles
-      .map(c => Number(c.close))
-      .filter(Number.isFinite);
-
-    if (closes.length < 22) {
-      throw new Error("Insufficient valid candle data.");
-    }
-
-    prices = closes;
-
-    const latestCandle =
-      data.candles[data.candles.length - 1];
-
-    const marketPrice = Number(data.price);
-
-    if (!Number.isFinite(marketPrice)) {
-      throw new Error("Invalid market price received.");
-    }
-
-    $("price").textContent = marketPrice.toFixed(
-      pair.includes("JPY") ? 3 : 5
-    );
-
-    $("updated").textContent =
-      "Feed received: " +
-      new Date(data.lastUpdated).toLocaleString();
-
-    $("candleTime").textContent =
-      "Latest candle: " + latestCandle.time;
-
-    $("candleCount").textContent =
-      "Candles received: " + closes.length;
-
-    $("timeframeDisplay").textContent =
-      timeframeNames[interval];
-
-    setStatus("CONNECTED • Twelve Data", "good");
-
-    $("message").textContent =
-      "Market data received successfully.";
-
-    analyse();
-
-  } catch (error) {
-    if (currentRequest !== requestNumber) return;
-
-    setStatus("MARKET DATA ERROR", "bad");
-    $("message").textContent = error.message;
-    resetSignal("No valid market data. Waiting for connection.");
-  }
-}
-
-function analyse() {
-  const pair = $("pair").value;
-  const expiry = $("expiry").value;
-
-  $("expiryDisplay").textContent = expiry + " seconds";
-
-  const fast = ema(prices.slice(-30), 9);
-  const slow = ema(prices.slice(-30), 21);
-  const strength = rsi(prices, 14);
-
-  if (fast === null || slow === null || strength === null) {
-    resetSignal("Collecting sufficient candle data.");
-    return;
+  if(bullish>=4 && bullish>bearish){
+   signal="HIGHER";
+   strength=Math.min(95,50+(bullish-bearish)*12);
   }
 
-  $("rsi").textContent = strength.toFixed(1);
-
-  $("ema").textContent =
-    fast.toFixed(5) + " / " + slow.toFixed(5);
-
-  let result = "WAIT";
-  let explanation = "Indicators do not agree strongly enough.";
-
-  if (fast > slow && strength > 50 && strength < 70) {
-    result = "HIGHER";
-    explanation =
-      "EMA 9 is above EMA 21 and RSI supports upward momentum.";
-  } else if (fast < slow && strength < 50 && strength > 30) {
-    result = "LOWER";
-    explanation =
-      "EMA 9 is below EMA 21 and RSI supports downward momentum.";
-  } else if (strength >= 70) {
-    explanation =
-      "RSI is elevated. Waiting rather than chasing momentum.";
-  } else if (strength <= 30) {
-    explanation =
-      "RSI is low. Waiting for clearer conditions.";
+  else if(bearish>=4 && bearish>bullish){
+   signal="LOWER";
+   strength=Math.min(95,50+(bearish-bullish)*12);
   }
 
-  $("signal").textContent = result;
-  $("signal").className = result.toLowerCase();
-
-  $("reason").textContent =
-    pair + " • " + result + " • " + expiry + "s expiry";
-
-  $("explanation").textContent = explanation;
-
-  const key = [
-    pair,
-    $("timeframe").value,
-    result,
-    prices[prices.length - 1]
-  ].join("|");
-
-  if (result !== "WAIT" && key !== lastSignalKey) {
-    history.unshift(
-      new Date().toLocaleTimeString() +
-      " — " + pair +
-      " — " + result +
-      " — " + expiry + "s"
-    );
-
-    history = history.slice(0, 12);
-
-    $("history").replaceChildren(
-      ...history.map(item => {
-        const div = document.createElement("div");
-        div.textContent = item;
-        return div;
-      })
-    );
+  else{
+   signal="WAIT";
+   strength=0;
   }
 
-  lastSignalKey = key;
+  document.getElementById("signal").textContent=signal;
+
+  document.getElementById("signal").className=
+   signal==="HIGHER"?"higher":
+   signal==="LOWER"?"lower":"wait";
+
+  document.getElementById("signalPair").textContent=pair;
+
+  document.getElementById("pattern").textContent=pattern;
+
+  document.getElementById("strength").textContent=
+   strength+"/100";
+
+  document.getElementById("meterFill").style.width=
+   strength+"%";
+
+  document.getElementById("price").textContent=
+   data.price;
+
+  document.getElementById("rsi").textContent=
+   currentRSI.toFixed(2);
+
+  document.getElementById("ema9").textContent=
+   fastEMA.toFixed(5);
+
+  document.getElementById("ema21").textContent=
+   slowEMA.toFixed(5);
+
+  addHistory(signal,pair,pattern,strength);
+
+  status.textContent=
+   "Scan complete · "+new Date().toLocaleTimeString();
+
+ }catch(error){
+
+  status.textContent="ERROR: "+error.message;
+
+  document.getElementById("signal").textContent="WAIT";
+  document.getElementById("signal").className="wait";
+  document.getElementById("pattern").textContent=
+   "Analysis unavailable";
+
+ }finally{
+
+  button.disabled=false;
+  button.textContent="SCAN MARKET";
+
+ }
+
 }
 
-function startAnalysis() {
-  if (running) return;
-
-  running = true;
-  $("toggle").textContent = "STOP AUTO ANALYSIS";
-
-  loadMarketData();
-
-  timer = setInterval(() => {
-    loadMarketData();
-  }, REFRESH_MS);
-}
-
-function stopAnalysis() {
-  running = false;
-  clearInterval(timer);
-  timer = null;
-  requestNumber++;
-
-  $("toggle").textContent = "START AUTO ANALYSIS";
-  $("message").textContent = "Auto analysis stopped.";
-}
-
-$("toggle").addEventListener("click", () => {
-  if (running) stopAnalysis();
-  else startAnalysis();
-});
-
-$("pair").addEventListener("change", () => {
-  prices = [];
-  lastSignalKey = "";
-  resetSignal("Loading " + $("pair").value + "...");
-
-  if (running) loadMarketData();
-});
-
-$("timeframe").addEventListener("change", () => {
-  prices = [];
-  lastSignalKey = "";
-
-  $("timeframeDisplay").textContent =
-    timeframeNames[$("timeframe").value];
-
-  resetSignal("Loading new timeframe...");
-
-  if (running) loadMarketData();
-});
-
-$("expiry").addEventListener("change", () => {
-  $("expiryDisplay").textContent =
-    $("expiry").value + " seconds";
-});
-
-$("expiryDisplay").textContent = "5 seconds";
 </script>
+
 </body>
 </html>
